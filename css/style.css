@@ -1,0 +1,425 @@
+@import url("./fonts.css");
+
+:root {
+    /* Primary */
+
+    --Blue-950: hsl(233, 26%, 24%);
+    --Green-500: hsl(136, 64%, 51%);
+    --Cyan-400: hsl(192, 69%, 51%);
+
+    /* Neutral */
+
+    --Gray-600: hsl(233, 8%, 62%);
+    --Gray-100: hsl(220, 16%, 96%);
+    --Gray-50: hsl(0, 0%, 98%);
+    --White: hsl(0, 100%, 100%);
+    font-family: "Public Sans";
+    font-size: 18px;
+    font-weight: 400;
+}
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+body {
+    background-color: var(--White);
+    display: flex;
+    flex-direction: column;
+}
+body > * {
+    min-width: 600px;
+    width: 100%;
+}
+.container {
+    width: 90%;
+    margin: auto;
+    display: flex;
+    height: auto;
+    padding-bottom: 4rem;
+}
+img, a {
+    display: inline-block;
+}
+h1, h2, h3, h4 {
+    font-weight: 400;
+    color: var(--Blue-950);
+}
+p {
+    color: var(--Gray-600);
+    line-height: 1.6;
+}
+a {
+    text-decoration: none;
+}
+/* Start Header */
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    position: relative;
+}
+header .container .logo {
+    display: inline-block;
+    height: 40px;
+    cursor: pointer;
+
+}
+header .container .menu-button {
+    appearance: none;
+    background-image: url("../assets/images/icon-hamburger.svg");
+    width: 40px;
+    aspect-ratio: 1;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+}
+header .container .menu-button:checked {
+    background-image: url("../assets/images/icon-close.svg");
+}
+.invite-button {
+    width: 205px;
+    font-size: 0.9rem;
+    padding: 0.75rem 0;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    background: linear-gradient(to top, var(--Cyan-400), var(--Green-500));
+    cursor: pointer;
+}
+
+.invite-button:focus,
+.invite-button:hover,
+.invite-button:active {
+    background: none;
+    background-color: var(--Green-500) !important;
+}
+header .container .invite-button {
+    display: none;
+    background-color: var(--Blue-950);
+    color: var(--White);
+}
+/* End Header */
+
+
+/* Start Overlay */
+.overlay {
+    position: absolute;
+    z-index: 2;
+    width: 100%;
+    top: 4rem;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: hidden;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+header .container:has(.menu-button) > nav.overlay {
+    display: none;
+    
+}
+header .container:has(input.menu-button:checked) > nav.overlay {
+    display: flex;
+}
+body:has(header .container input.menu-button:checked) {
+    overflow: hidden;
+}
+.overlay ul {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+    text-align: center;
+    width: 80%;
+    height: 400px;
+    background-color: white;
+    border-radius: 20px;
+    gap: 1rem;
+}
+.overlay ul li {
+    width: 100%;
+    padding: 0.5rem;
+}
+.overlay ul li a {
+    color: var(--Blue-950);
+    width: 100%;
+}
+.overlay ul li a:focus,
+.overlay ul li a:hover,
+.overlay ul li a:active {
+    color: var(--Cyan-400);
+}
+/* End Overlay */
+
+/* Start Main */
+
+/* Start Title Section */
+main .title-section .container {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+main .title-section .container img{
+    width: 100%;
+    background-image: url("../assets/images/bg-intro-mobile.svg");
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+main .title-section .container .title {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 2rem;
+    text-align: center;
+}
+main .title-section .container .title h1 {
+    font-size: 3rem;
+    font-weight: 300;
+}
+main .title-section .container .title .invite-button,
+footer .container .invite .invite-button {
+    background-color: var(--Cyan-400);
+    color: var(--White);
+}
+/* End Title Section */
+
+/* Start Features Section */
+.features-section {
+    background-color: var(--Gray-100);
+}
+.features-section .container,
+.articles-section .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    padding: 3rem 0;
+    text-align: center;
+}
+.features-section .container > *,
+.articles-section .container > * {
+    width: 100%;
+}
+.features-section .container h2, 
+.features-section .container h3,
+.articles-section .container h2 {
+    color: var(--Blue-950);
+}
+.features-section .container h2,
+.articles-section .container h2 {
+    font-size: 2rem;
+    font-weight: 400;
+}
+.features-section p {
+    width: 80%;
+}
+.features-section .container .features-container,
+.articles-section .container .articles-container {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr;
+}
+.feature-card,
+article {
+    min-width: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 2rem;
+    text-align: center;
+}
+article {
+    padding: 0;
+    z-index: 2;
+}
+.feature-card h3,
+.feature-card p,
+article h4,
+article p {
+    width: 100%;
+} 
+article img {
+    width: 100%;
+}
+article h4 a {
+    color: inherit;
+}
+article h4 a:hover,
+article h4 a:focus,
+article h4 a:active {
+    color: var(--Green-500);
+    font-size: inherit;
+    font-weight: inherit;
+}
+article p.author {
+    font-size: 0.5rem;
+}
+article p.content {
+    font-size: 0.75rem;
+}
+/* End Features Section */
+
+/* Start Footer */
+footer {
+    background-color: var(--Blue-950);
+    text-align: center;
+}
+footer .container {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-content: center;
+    align-items: center;
+    gap: 4rem;
+    padding: 3rem 0;
+}
+footer .container > * {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    grid-column: span 1;
+}
+footer .container .logo img {
+    height: 2rem;
+    margin: auto;
+}
+footer .container ul {
+    list-style: none;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+footer .container ul li a:hover,
+footer .container ul li a:focus,
+footer .container ul li a:active {
+    color: var(--Green-500);
+    cursor: pointer;
+}
+footer .container .social-media {
+    flex-direction: row;
+}
+footer .container .website-pages {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+footer .container .website-pages li a {
+    color: var(--White);
+}
+/* End Footer */
+
+/* End Main */
+@media screen and (min-width: 800px) {
+    .features-section .container .features-container,
+    .articles-section .container .articles-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    footer .container {
+        grid-template-columns: auto 1fr auto;
+        grid-template-rows: repeat(2, 1fr);
+        grid-auto-flow: column;
+    }
+    .website-pages {
+        grid-row: 1 / 3;
+    }
+    .website-pages {
+        width: 100%;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        grid-auto-flow: column;
+        text-align: start;
+    }
+    .website-pages li {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+}
+@media screen and (min-width: 900px) {
+    .container {
+        width: 80%;
+    }
+    main .title-section .container {
+        flex-direction: row-reverse;
+    }
+    main .title-section .container img {
+        background-image: url("../assets/images/bg-intro-desktop.svg");
+        width: 50%;
+    }
+}
+
+@media screen and (min-width: 1050px) {
+    header .container .invite-button {
+        display: block;
+    }
+    .menu-button {
+        display: none;
+    }
+    header .container:has(.menu-button) > nav.overlay {
+        display: flex;
+    }
+    header .container .overlay {
+        position: static;
+        padding: 0;
+        height: auto;
+    }
+    .overlay ul {
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        height: auto;
+        width: 100%;
+        border-radius: 0;
+        gap: 2rem;
+    }
+    .overlay ul li {
+        width: fit-content;
+    }
+    .overlay ul li a {
+        color: var(--Gray-600);
+        padding: 0.5rem 0;
+        border-bottom: 2px solid transparent;
+        width: fit-content;
+    }
+    .overlay ul li a:focus,
+    .overlay ul li a:hover,
+    .overlay ul li a:active {
+        color: var(--Blue-950);
+        border-bottom: 2px solid var(--Cyan-400);
+    } 
+}
+@media screen and (min-width: 1200px) {
+    .features-section .container,
+    .articles-section .container {
+        align-items: flex-start;
+    }
+    .features-section *,
+    .articles-section * {
+        text-align: start;
+    }
+    .features-section .container > h2,
+    .features-section .container > p,
+    .articles-section .container > h2 {
+        width: 50%;
+    }
+    .features-section .container .features-container,
+    .articles-section .container .articles-container {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .feature-card,
+    articles {
+        align-items: flex-start;
+        padding: 0;
+    }
+    footer .container .website-pages {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
